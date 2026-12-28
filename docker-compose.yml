@@ -1,0 +1,30 @@
+﻿services:
+  frontend:
+    build: ./FRONTEND/FRONTEDNTUNISCRAPPER
+    container_name: frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://localhost:5000
+
+  backend:
+    build: ./BACKEND/TUNISCRAPPER
+    container_name: backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - flask_api
+    environment:
+      - MONGO_URI=mongodb+srv://baccarhanine_db_user:vXCwemP0y83fLcNB@cluster0.qezichc.mongodb.net/
+      - FLASK_URL=http://flask_api:5001
+      - CLIENT_URL=http://localhost:5173
+
+  flask_api:
+    build: ./BACKEND/Flash_API
+    container_name: flask_api
+    ports:
+      - "5001:5001"
+    environment:
+      - MONGO_URI=mongodb+srv://baccarhanine_db_user:vXCwemP0y83fLcNB@cluster0.qezichc.mongodb.net/

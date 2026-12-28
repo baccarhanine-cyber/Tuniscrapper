@@ -1,0 +1,28 @@
+stages:
+  - build
+
+default:
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - docker info  # vérifie que Docker fonctionne
+
+build_frontend:
+  stage: build
+  script:
+    - docker build -t frontend ./FRONTEND/FRONTEDNTUNISCRAPPER
+
+build_tuniscrapper:
+  stage: build
+  script:
+    - docker build -t tuniscrapper ./BACKEND/TUNISCRAPPER
+
+build_flash_api:
+  stage: build
+  script:
+    - docker build -t flash_api ./BACKEND/Flash_API
+
+
+
+    
